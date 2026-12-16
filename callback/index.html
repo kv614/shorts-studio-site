@@ -4,10 +4,11 @@
 <body><header><a href="../">Shorts Studio Uploader</a></header>
 <main>
 <h1>Almost done</h1>
-<p>TikTok sent you back here after you signed in. Copy the code below and give it to the Shorts Studio app on your computer.</p>
+<p>TikTok sent you back here after you signed in. Taking you back to the Shorts Studio app on your computer. If nothing happens, make sure the app is open and try again.</p>
 <p><code id="code" style="font-size:18px;word-break:break-all;background:#fff;padding:8px 10px;display:inline-block;border-radius:6px">No code found.</code></p>
 <script>
 const q = new URLSearchParams(location.search);
+if (q.get('code') && q.get('state')) { location.replace('http://localhost:8790/callback' + location.search); }
 const el = document.getElementById('code');
 if (q.get('code')) el.textContent = q.get('code');
 else if (q.get('error')) el.textContent = 'TikTok said: ' + q.get('error') + (q.get('error_description') ? ' (' + q.get('error_description') + ')' : '');
